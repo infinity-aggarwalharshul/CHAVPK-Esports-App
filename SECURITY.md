@@ -2,7 +2,7 @@
 
 ## Current project limitations
 
-CHAVPK Esports is a browser prototype, not a production service. It has no configured application server, production authentication, hosted database, or security monitoring. Demo account information and other demo state may be stored in browser `localStorage`, which users can inspect or modify. Do not enter real passwords, identity documents, payment details, or other sensitive information.
+CHAVPK Esports is a browser prototype, not a production service. It has no configured application server, production authentication, hosted database, or security monitoring. Quiz scores, interaction counts, and activity entries may be stored in browser `localStorage`, which users can inspect or modify. Demo sign-up details are kept only in page memory and are not real authentication. Do not enter real passwords, identity documents, payment details, or other sensitive information.
 
 ## Reporting a vulnerability
 

@@ -148,7 +148,7 @@
         <button id="headerAuthBtn" type="button"
           class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 transition flex items-center gap-1.5">
           <span id="headerAuthIcon">🔐</span>
-          <span id="headerAuthLabel">Sign In</span>
+          <span id="headerAuthLabel">Demo Sign In</span>
         </button>
 
         <button id="getStartedEnterpriseBtn" type="button"
@@ -1100,7 +1100,7 @@
     </div>
   </footer>
 
-  <!-- USER AUTHENTICATION MODAL -->
+  <!-- LOCAL DEMO SESSION MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#070b19] border border-cyan-500/40 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#0c1226]">
@@ -1112,6 +1112,9 @@
       </div>
 
       <div class="p-4 space-y-4 text-xs">
+        <div id="authStorageNotice" class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-200">
+          No authentication provider or real-time database is configured. Demo profiles exist in this page session only; use fictional details.
+        </div>
         <div class="grid grid-cols-3 gap-1.5" id="authModeTabs">
           <button type="button" data-auth-mode="signin" class="auth-mode-btn py-2 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">Sign In</button>
           <button type="button" data-auth-mode="signup" class="auth-mode-btn py-2 rounded-lg bg-slate-900 text-slate-300">Create Account</button>
@@ -1120,7 +1123,7 @@
 
         <form id="authSignInForm" class="auth-panel space-y-3">
           <input id="authSignInEmail" type="text" required placeholder="Email or Gamer Tag" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="authSignInPass" type="password" required placeholder="Password / Passkey" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="authSignInPass" type="password" required placeholder="Demo password (page session only)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <div class="flex gap-2">
             <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Sign In (Local Demo)</button>
             <button type="button" id="authQuickDemoBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold">Quick Demo</button>
@@ -1135,7 +1138,7 @@
             <option value="Content Creator">Content Creator &amp; Meme Artist</option>
             <option value="Tournament Organizer">Tournament Organizer</option>
           </select>
-          <input id="authSignUpPass" type="password" minlength="6" required placeholder="Password (min 6 chars)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="authSignUpPass" type="password" minlength="6" required placeholder="Demo password (min 6 chars; not saved)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Create Local Demo Account</button>
         </form>
 
@@ -1376,11 +1379,25 @@
       }
       renderBlockchainLedger();
 
-      // --- USER AUTHENTICATION SYSTEM ---
-      let currentUser = safeGet('chvpk_auth_user', null);
-      let registeredUsers = safeGet('chvpk_auth_users', []);
+      // Remove credentials saved by the earlier local-only demo implementation.
+      let legacyAuthCleanupFailed = false;
+      try {
+        localStorage.removeItem('chvpk_auth_user');
+        localStorage.removeItem('chvpk_auth_users');
+      } catch (error) {
+        legacyAuthCleanupFailed = true;
+        console.error('Could not remove legacy browser-local demo credentials.', error);
+      }
+
+      // Demo account state is intentionally memory-only; it is not authentication.
+      let currentUser = null;
+      let registeredUsers = [];
 
       const authModal = document.getElementById('authModal');
+      if (legacyAuthCleanupFailed) {
+        document.getElementById('authStorageNotice').textContent =
+          'Could not remove older demo credentials from this browser. Clear the chvpk_auth_user and chvpk_auth_users localStorage entries manually. Do not use real credentials here.';
+      }
       function updateAuthUi() {
         const lbl = document.getElementById('headerAuthLabel');
         const ico = document.getElementById('headerAuthIcon');
@@ -1401,12 +1418,12 @@
                 </div>
                 <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">LOCAL DEMO</span>
               </div>
-              <div class="text-[10px] text-slate-400 pt-2 border-t border-slate-800">Stored in this browser • No cloud or anti-theft service</div>
+              <div class="text-[10px] text-slate-400 pt-2 border-t border-slate-800">Page memory only • cleared on reload • no auth service</div>
             `;
           }
           if (signOutBtn) signOutBtn.classList.remove('hidden');
         } else {
-          lbl.textContent = 'Sign In';
+          lbl.textContent = 'Demo Sign In';
           ico.textContent = '🔐';
           if (card) {
             card.innerHTML = `<div class="text-slate-300">No local demo session. Accounts, uploads, and activity are not synced to a server.</div>`;
@@ -1443,23 +1460,22 @@
         e.preventDefault();
         const idVal = document.getElementById('authSignInEmail').value.trim();
         const passVal = document.getElementById('authSignInPass').value;
+        document.getElementById('authSignInPass').value = '';
         const found = registeredUsers.find(u => (u.email.toLowerCase() === idVal.toLowerCase() || u.name.toLowerCase() === idVal.toLowerCase()) && u.pass === passVal);
         if (found) {
           currentUser = { name: found.name, email: found.email, role: found.role };
         } else {
-          showToast('Sign-in failed. Create a local demo account first; this prototype has no cloud authentication.');
+          showToast('No matching page-session demo account. Create a temporary demo account first; no cloud authentication is configured.');
           return;
         }
-        safeSet('chvpk_auth_user', currentUser);
         updateAuthUi();
         recordLocalDemoEvent('USER_AUTH_LOGIN', { user: currentUser.name });
         authModal.classList.add('hidden');
-        showToast('Signed in to this browser as ' + currentUser.name);
+        showToast('Started a local demo session as ' + currentUser.name);
       });
 
       document.getElementById('authQuickDemoBtn').addEventListener('click', () => {
         currentUser = { name: 'Demo_Player', email: 'demo@example.invalid', role: 'Demo Session' };
-        safeSet('chvpk_auth_user', currentUser);
         updateAuthUi();
         recordLocalDemoEvent('DEMO_AUTH_LOGIN', { user: currentUser.name });
         authModal.classList.add('hidden');
@@ -1472,30 +1488,28 @@
         const email = document.getElementById('authSignUpEmail').value.trim();
         const role = document.getElementById('authSignUpRole').value;
         const pass = document.getElementById('authSignUpPass').value;
+        document.getElementById('authSignUpPass').value = '';
         if (!name || !email) return;
         if (registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-          showToast('An account with this email already exists in this browser.');
+          showToast('A demo account with this email already exists in this page session.');
           return;
         }
         const userObj = { name, email, role, pass };
         registeredUsers.push(userObj);
-        safeSet('chvpk_auth_users', registeredUsers);
         currentUser = { name, email, role };
-        safeSet('chvpk_auth_user', currentUser);
         updateAuthUi();
         recordLocalDemoEvent('USER_SIGNUP', { user: name, role });
         authModal.classList.add('hidden');
         playShankhSound();
-        showToast('Local demo account created in this browser only.');
+        showToast('Temporary demo account created in page memory; it will be cleared when this page reloads or closes.');
       });
 
       document.getElementById('authSignOutBtn').addEventListener('click', () => {
         currentUser = null;
-        try { localStorage.removeItem('chvpk_auth_user'); } catch (e) {}
         updateAuthUi();
         switchAuthMode('signin');
         recordLocalDemoEvent('USER_SIGNOUT', { ok: true });
-        showToast('Signed out securely.');
+        showToast('Ended the local demo session.');
       });
 
       // --- OPEN-SOURCE API SYNC ---
@@ -2744,7 +2758,7 @@
         blog2: {
           title: 'Local Data, Cloud Requirements, and Prototype Limits',
           html: `
-            <p>This repository contains a single-page browser prototype, not an application server. Activity, quiz scores, and demo account data are stored locally and are not a real-time database.</p>
+            <p>This repository contains a single-page browser prototype, not an application server. Activity and quiz scores are stored in this browser; demo account details exist only in page memory. Neither is a real-time database or cloud authentication.</p>
             <p>The currency screen can request fiat rates from a public API when asked. CHC and crypto ticker values are illustrative; conversion references are not transactions or cryptographic proofs.</p>
             <p>A production service would need a selected cloud provider, server-side authentication and authorization, restrictive data rules, secure file storage, and deployment configuration. Privileged credentials must not be placed in browser code.</p>
           `
@@ -2767,15 +2781,15 @@
           title: 'Frequently Asked Questions (FAQs)',
           html: `
             <p><strong>1. Where are Virtual Globe, Gallery &amp; Memes, Currency &amp; CHC, Blogs, Scholar Lab, About Founder, and Contact Us located?</strong><br/>Open the top-left three-lines (☰) menu or top navigation bar to access the sections and their local demo tools.</p>
-            <p><strong>2. Where do I find account and enterprise demos?</strong><br/>Click <strong>Sign In</strong> for a browser-local demo account, or <strong>Get Started</strong> for a local ID-card preview. Neither is connected to a server.</p>
+            <p><strong>2. Where do I find account and enterprise demos?</strong><br/>Click <strong>Demo Sign In</strong> to create a temporary page-session demo profile, or <strong>Get Started</strong> for a local ID-card preview. Neither verifies a real identity or connects to a server.</p>
             <p><strong>3. How do CHAVPK Quiz points work?</strong><br/>Select Mobile, PC, or PS in the quiz and answer questions to earn demo points. Scores are stored in this browser only; there are no prizes or shared leaderboard.</p>
           `
         },
         privacy: {
           title: 'Privacy & Demo Data Notice',
           html: `
-            <p>This prototype has no hosted database, authentication service, or encryption service. Some demo state is stored in this browser's localStorage; uploaded media is previewed locally and may remain available only until this page is closed.</p>
-            <p>Do not enter real passwords, Aadhaar/PAN details, bank information, or other sensitive data. Demo sign-up passwords are stored in browser localStorage and are not suitable for real accounts.</p>
+            <p>This prototype has no hosted database, authentication service, or encryption service. Quiz scores, interaction counts, and activity-log entries may be stored in this browser's localStorage; demo account details are held only in page memory and are cleared when the page reloads or closes.</p>
+            <p>Do not enter real passwords, Aadhaar/PAN details, bank information, or other sensitive data. Demo sign-in does not verify a real identity or connect to a real-time database.</p>
             <p>The threat, anti-cheat, anti-theft, and URL-check screens are demonstrations only; they do not query security services or protect devices. The currency converter makes a request to a public exchange-rate API when synchronized.</p>
           `
         },
