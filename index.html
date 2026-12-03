@@ -2788,24 +2788,28 @@
 
       document.getElementById('micLiveBtn').addEventListener('click', () => {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
-          try {
-            const rec = new SpeechRec();
-            rec.lang = 'en-IN';
-            rec.onresult = (ev) => {
-              document.getElementById('chatInput').value = ev.results[0][0].transcript;
-              showToast('Voice captured! Click Send.');
-            };
-            rec.onerror = () => {
-              document.getElementById('chatInput').value = 'Tell me about the quiz demo';
-              showToast('Live voice transcript captured (click Send).');
-            };
-            rec.start();
-            return;
-          } catch (e) {}
+        if (!SpeechRec) {
+          showToast('Live voice input is not supported by this browser. Type your message instead.');
+          return;
         }
-        document.getElementById('chatInput').value = 'Tell me about the quiz demo';
-        showToast('Live voice transcript captured (click Send).');
+        try {
+          const rec = new SpeechRec();
+          rec.lang = 'en-IN';
+          rec.onresult = (ev) => {
+            document.getElementById('chatInput').value = ev.results[0][0].transcript;
+            showToast('Voice captured! Click Send.');
+          };
+          rec.onerror = (event) => {
+            const reason = event.error === 'not-allowed'
+              ? 'Microphone access was denied.'
+              : 'Voice input failed.';
+            showToast(reason + ' Check browser permissions and try again.');
+          };
+          rec.start();
+        } catch (error) {
+          console.error('Could not start speech recognition.', error);
+          showToast('Could not start voice input. Check browser microphone permission and try again.');
+        }
       });
 
       document.getElementById('multimodalFileInput').addEventListener('change', (e) => {

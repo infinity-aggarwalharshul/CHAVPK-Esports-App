@@ -68,7 +68,7 @@ Before syncing additional records, define:
 There is no package manifest or test runner in this repository. For a basic regression check after editing:
 
 1. Open the page in a current desktop and mobile-sized browser viewport.
-2. Confirm navigation, drawer tabs, quiz reset/answers, tournament filters, globe filters, gallery filters, meme preview/download, and currency conversion.
+2. Confirm navigation, drawer tabs, quiz reset/answers, tournament filters, globe filters, gallery filters, meme preview/download, and currency conversion. Voice input should either capture recognized speech or clearly report unsupported/denied microphone access without inserting a fake transcript.
 3. Without Firebase config, confirm sign-in uses a temporary demo profile and Quick Demo identifies itself as local. With a test Firebase project configured, verify sign-up, sign-in, sign-out, and profile updates between two clients.
 4. Confirm enterprise, security, payment, SQL, and contact demonstrations do not report real verification, scanning, transfer, query execution, or delivery.
 5. Inspect the browser console for runtime errors and verify that no demo action claims a cloud connection.
