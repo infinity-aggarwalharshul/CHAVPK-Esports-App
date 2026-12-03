@@ -2,7 +2,7 @@
 
 ## Current project limitations
 
-CHAVPK Esports is a browser prototype, not a production service. It has no configured application server, production authentication, hosted database, or security monitoring. Quiz scores, interaction counts, and activity entries may be stored in browser `localStorage`, which users can inspect or modify. Demo sign-up details are kept only in page memory and are not real authentication. Do not enter real passwords, identity documents, payment details, or other sensitive information.
+CHAVPK Esports is a browser prototype, not a production service. No Firebase project is currently configured. The optional Firebase integration uses client-side Firebase Authentication and owner-scoped Firestore profile documents when a project is configured; it does not provide application-server authorization or security monitoring. Quiz scores, interaction counts, and activity entries may be stored in browser `localStorage`, which users can inspect or modify. Without Firebase configuration, demo sign-up details are kept only in page memory and are not real authentication. Do not enter identity documents, payment details, or other sensitive information.
 
 ## Reporting a vulnerability
 

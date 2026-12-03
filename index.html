@@ -142,7 +142,7 @@
 
         <span id="cloudSyncPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>Local Demo • Cloud Not Configured</span>
+          <span id="cloudStatusLabel">Local Demo • Cloud Not Configured</span>
         </span>
 
         <button id="headerAuthBtn" type="button"
@@ -206,7 +206,7 @@
         <!-- DRAWER TAB 1: REALTIME DATABASE, CLOUD SERVER, BLOCKCHAIN & OPEN-SOURCE API -->
         <div id="drawer-tab-cloud" class="drawer-panel space-y-3 text-xs">
           <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-cyan-200">
-            <strong>Local Demo Mode:</strong> This page has no cloud server, real-time database, blockchain, or encryption service configured. Activity is stored in this browser only.
+            <strong id="cloudConfigurationTitle">Local Demo Mode:</strong> <span id="cloudConfigurationMessage">This page has no cloud server, real-time database, blockchain, or encryption service configured. Activity is stored in this browser only.</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-center">
             <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -376,7 +376,7 @@
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">Esports</span>
           </h1>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            An interactive browser prototype for <strong>PS/PlayStation, PC, and Mobile</strong> esports fans, with sample tournament cards, a <strong>CHAVPK Gaming Quiz</strong>, a virtual globe, a gallery and meme studio, and local demo tools. Cloud services, identity verification, payments, and security monitoring are not connected.
+            An interactive browser prototype for <strong>PS/PlayStation, PC, and Mobile</strong> esports fans, with sample tournament cards, a <strong>CHAVPK Gaming Quiz</strong>, a virtual globe, a gallery and meme studio, and local demo tools. <span id="cloudConnectionSummary">Cloud services, identity verification, payments, and security monitoring are not connected.</span>
           </p>
           <div class="flex flex-wrap gap-3">
             <button type="button" data-main-tab="tournaments" class="main-tab-trigger px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:brightness-110 transition">
@@ -407,7 +407,7 @@
             </div>
             <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
               <div class="font-display text-base sm:text-lg font-bold text-amber-300">Browser Demo</div>
-              <div class="text-[11px] text-slate-400">No cloud connection</div>
+              <div id="homeCloudSummary" class="text-[11px] text-slate-400">No cloud connection</div>
             </div>
           </div>
         </div>
@@ -765,7 +765,7 @@
         <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-cyan-500/40" data-node="0"><div class="font-bold text-cyan-300">1. Sensor / File</div><div class="text-[10px] text-slate-400">Mic • Cam • GPS • Upload</div></div>
         <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-slate-700" data-node="1"><div class="font-bold text-white">2. Local Demo Rules</div><div class="text-[10px] text-slate-400">Sample responses only</div></div>
         <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-slate-700" data-node="2"><div class="font-bold text-white">3. UI Simulation</div><div class="text-[10px] text-slate-400">No hosted model</div></div>
-        <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-slate-700" data-node="3"><div class="font-bold text-white">4. Browser Storage</div><div class="text-[10px] text-slate-400">Local only; no cloud DB</div></div>
+        <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-slate-700" data-node="3"><div class="font-bold text-white">4. Browser Storage</div><div id="browserStorageSummary" class="text-[10px] text-slate-400">App data local; no cloud DB</div></div>
         <div class="lg-node p-2.5 rounded-xl bg-slate-900 border border-slate-700 col-span-2 sm:col-span-1" data-node="4"><div class="font-bold text-amber-300">5. Demo Output</div><div class="text-[10px] text-slate-400">Illustrative templates</div></div>
       </div>
 
@@ -967,7 +967,7 @@
               <div class="text-[11px] text-cyan-400 font-semibold">CLOUD &amp; DATA STATUS</div>
               <h3 class="font-display text-lg font-bold text-white mt-1">Local Data, Cloud Requirements, and Prototype Limits</h3>
               <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                Learn what is stored in this browser, why the current app has no real-time database, and what secure backend integration would require.
+                Learn what is stored in this browser, what Firebase profile sync requires, and what secure backend integration would require.
               </p>
             </div>
             <button type="button" data-blog-id="blog2" class="read-more-blog-btn self-start px-4 py-2 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
@@ -1105,15 +1105,15 @@
     <div class="bg-[#070b19] border border-cyan-500/40 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-[#0c1226]">
         <div>
-          <h3 class="font-display text-sm sm:text-base font-bold text-cyan-300">CHAVPK Local Demo Account</h3>
-          <p class="text-[11px] text-slate-400">Local demo profile • no cloud authentication</p>
+          <h3 id="authModalTitle" class="font-display text-sm sm:text-base font-bold text-cyan-300">CHAVPK Account</h3>
+          <p id="authModalSubtitle" class="text-[11px] text-slate-400">Firebase Authentication and live profile sync are available when configured; otherwise this is a local demo.</p>
         </div>
         <button type="button" id="closeAuthModalBtn" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
       </div>
 
       <div class="p-4 space-y-4 text-xs">
         <div id="authStorageNotice" class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-200">
-          No authentication provider or real-time database is configured. Demo profiles exist in this page session only; use fictional details.
+          Firebase is not configured. Demo profiles exist in page memory only; use fictional details.
         </div>
         <div class="grid grid-cols-3 gap-1.5" id="authModeTabs">
           <button type="button" data-auth-mode="signin" class="auth-mode-btn py-2 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">Sign In</button>
@@ -1122,10 +1122,10 @@
         </div>
 
         <form id="authSignInForm" class="auth-panel space-y-3">
-          <input id="authSignInEmail" type="text" required placeholder="Email or Gamer Tag" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="authSignInEmail" type="text" required placeholder="Email address (Firebase) or Gamer Tag (demo)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <input id="authSignInPass" type="password" required placeholder="Demo password (page session only)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <div class="flex gap-2">
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Sign In (Local Demo)</button>
+            <button id="authSignInSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Sign In (Local Demo)</button>
             <button type="button" id="authQuickDemoBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold">Quick Demo</button>
           </div>
         </form>
@@ -1139,7 +1139,7 @@
             <option value="Tournament Organizer">Tournament Organizer</option>
           </select>
           <input id="authSignUpPass" type="password" minlength="6" required placeholder="Demo password (min 6 chars; not saved)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Create Local Demo Account</button>
+          <button id="authSignUpSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-amber-400 text-slate-950 font-bold">Create Local Demo Account</button>
         </form>
 
         <div id="authProfilePanel" class="auth-panel hidden space-y-3">
@@ -1325,6 +1325,7 @@
 
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-[#0c1226] border border-cyan-400 text-xs text-white shadow-2xl"></div>
 
+  <script src="./firebase-config.js"></script>
   <script>
     (function () {
       function safeGet(k, fallback) {
@@ -1392,12 +1393,147 @@
       // Demo account state is intentionally memory-only; it is not authentication.
       let currentUser = null;
       let registeredUsers = [];
+      let firebaseService = null;
+      let firebaseReady = false;
+      let firebaseProfileLive = false;
+      const firebaseConfig = window.CHAVPK_FIREBASE_CONFIG || {};
+      const firebaseConfigured = ['apiKey', 'authDomain', 'projectId', 'appId'].every((key) =>
+        typeof firebaseConfig[key] === 'string' &&
+        firebaseConfig[key].trim() !== '' &&
+        !firebaseConfig[key].includes('YOUR_')
+      );
 
       const authModal = document.getElementById('authModal');
-      if (legacyAuthCleanupFailed) {
-        document.getElementById('authStorageNotice').textContent =
-          'Could not remove older demo credentials from this browser. Clear the chvpk_auth_user and chvpk_auth_users localStorage entries manually. Do not use real credentials here.';
+      const authStorageNotice = document.getElementById('authStorageNotice');
+      const cloudStatusLabel = document.getElementById('cloudStatusLabel');
+      function setAuthNotice(message) {
+        authStorageNotice.textContent = message + (legacyAuthCleanupFailed
+          ? ' Warning: older demo credentials could not be removed. Clear chvpk_auth_user and chvpk_auth_users from this browser storage.'
+          : '');
       }
+      function setFirebaseProfileStatus(state) {
+        const isLive = state === 'live';
+        firebaseProfileLive = isLive;
+        const status = {
+          live: {
+            label: 'Firebase Profile Live',
+            title: 'Firebase Profile Sync:',
+            message: 'Firebase Authentication is active and this signed-in user profile is receiving Firestore updates in real time. Other app data remains local.',
+            summary: 'Firebase Authentication and the signed-in user profile are connected; other cloud services are not.',
+            home: 'Firebase Auth + live profile',
+            storage: 'User profile synced; other app data local'
+          },
+          configured: {
+            label: 'Firebase Configured',
+            title: 'Firebase Configured:',
+            message: 'Firebase SDK is initialized. Real-time profile sync starts after sign-in; other app data remains local.',
+            summary: 'Firebase is configured for authentication/profile sync; other cloud services are not connected.',
+            home: 'Firebase profile sync configured',
+            storage: 'Firebase profile pending; app data local'
+          },
+          'profile-missing': {
+            label: 'Firebase Profile Missing',
+            title: 'Firebase Profile Missing:',
+            message: 'Firebase Authentication is active and Firestore is listening, but this account has no profile document. Other app data remains local.',
+            summary: 'Firebase Authentication is active, but the Firestore profile document is missing.',
+            home: 'Firebase profile missing',
+            storage: 'Firebase profile missing; app data local'
+          },
+          'setup-error': {
+            label: 'Firebase Setup Error',
+            title: 'Firebase Setup Error:',
+            message: 'Firebase could not initialize. Local sign-in is disabled while Firebase is configured; check the setup notice.',
+            summary: 'Firebase setup failed; other app data remains local.',
+            home: 'Firebase setup error',
+            storage: 'Firebase unavailable; app data local'
+          },
+          'profile-error': {
+            label: 'Firebase Profile Sync Error',
+            title: 'Firebase Profile Sync Error:',
+            message: 'Firebase Authentication is active, but Firestore could not read this user profile. Other app data remains local.',
+            summary: 'Firebase Authentication is active; profile sync failed and other cloud services are not connected.',
+            home: 'Firebase profile sync error',
+            storage: 'Profile sync failed; app data local'
+          }
+        }[state] || null;
+        if (!status) return;
+        cloudStatusLabel.textContent = status.label;
+        document.getElementById('cloudConfigurationTitle').textContent = status.title;
+        document.getElementById('cloudConfigurationMessage').textContent = status.message;
+        document.getElementById('cloudConnectionSummary').textContent = status.summary;
+        document.getElementById('homeCloudSummary').textContent = status.home;
+        document.getElementById('browserStorageSummary').textContent = status.storage;
+      }
+
+      if (firebaseConfigured) {
+        document.getElementById('authModalTitle').textContent = 'CHAVPK Account';
+        document.getElementById('authModalSubtitle').textContent = 'Firebase Authentication • Firestore profile sync';
+        document.getElementById('headerAuthLabel').textContent = 'Firebase Sign In';
+        document.getElementById('authSignInSubmitBtn').textContent = 'Sign In with Firebase';
+        document.getElementById('authSignUpSubmitBtn').textContent = 'Create Firebase Account';
+        document.getElementById('authSignInEmail').placeholder = 'Firebase email address';
+        document.getElementById('authSignInPass').placeholder = 'Firebase password';
+        document.getElementById('authSignUpPass').placeholder = 'Password (min 6 characters)';
+        document.getElementById('authQuickDemoBtn').classList.add('hidden');
+        cloudStatusLabel.textContent = 'Firebase Connecting';
+        document.getElementById('cloudConfigurationTitle').textContent = 'Firebase Connecting:';
+        document.getElementById('cloudConfigurationMessage').textContent =
+          'Firebase is initializing. No other app data will be synced.';
+        document.getElementById('cloudConnectionSummary').textContent =
+          'Firebase setup is initializing; tournament, quiz, and activity data remain local.';
+        document.getElementById('homeCloudSummary').textContent = 'Firebase connecting';
+        document.getElementById('browserStorageSummary').textContent = 'Firebase profile pending; app data local';
+        setAuthNotice('Firebase project configuration found. Connecting to Firebase Authentication and Firestore...');
+
+        const firebaseModule = document.createElement('script');
+        firebaseModule.type = 'module';
+        firebaseModule.src = './firebase-auth.js';
+        firebaseModule.onerror = () => {
+          setFirebaseProfileStatus('setup-error');
+          setAuthNotice('Firebase could not load. Serve this site over HTTP(S), confirm firebase-auth.js is present, and check network access. Local sign-in fallback is disabled while Firebase is configured.');
+          console.error('Firebase module failed to load.');
+        };
+        document.body.appendChild(firebaseModule);
+      } else {
+        setAuthNotice('Firebase is not configured. Demo profiles exist in page memory only; use fictional details.');
+      }
+
+      window.addEventListener('chavpk-firebase-ready', (event) => {
+        firebaseReady = Boolean(event.detail && event.detail.ok);
+        firebaseService = firebaseReady ? window.CHAVPK_FIREBASE_SERVICE : null;
+        if (firebaseReady) {
+          if (!currentUser) {
+            setFirebaseProfileStatus('configured');
+            setAuthNotice('Firebase SDK initialized. Sign in to start the real-time Firestore profile listener.');
+          }
+        } else {
+          setFirebaseProfileStatus('setup-error');
+          setAuthNotice('Firebase configuration is present, but initialization failed: ' + (event.detail.message || 'unknown error') + '. Check the browser console, Firebase web config, and authorized domain. Local sign-in fallback is disabled.');
+        }
+      });
+      window.addEventListener('chavpk-firebase-user', (event) => {
+        const user = event.detail;
+        currentUser = user ? { ...user, provider: 'firebase' } : null;
+        if (!user && firebaseReady) {
+          setFirebaseProfileStatus('configured');
+        }
+        updateAuthUi();
+      });
+      window.addEventListener('chavpk-firebase-profile-ready', (event) => {
+        const hasProfile = !event.detail || event.detail.exists !== false;
+        setFirebaseProfileStatus(hasProfile ? 'live' : 'profile-missing');
+        updateAuthUi();
+        setAuthNotice(hasProfile
+          ? 'Firebase Authentication is active; Firestore profile updates are live for this signed-in user.'
+          : 'Firebase Authentication is active, but this account has no Firestore profile document. Check Firestore setup and profile creation.');
+      });
+      window.addEventListener('chavpk-firebase-profile-error', (event) => {
+        setFirebaseProfileStatus('profile-error');
+        updateAuthUi();
+        setAuthNotice('Firebase Authentication is active, but the Firestore profile listener failed: ' +
+          ((event.detail && event.detail.message) || 'unknown error') + '. Check Firestore setup and deploy firestore.rules.');
+      });
+
       function updateAuthUi() {
         const lbl = document.getElementById('headerAuthLabel');
         const ico = document.getElementById('headerAuthIcon');
@@ -1416,14 +1552,14 @@
                   <div class="text-cyan-300 text-[11px]">${escapeHtml(currentUser.email)}</div>
                   <div class="text-amber-300 text-[11px] mt-0.5">${escapeHtml(currentUser.role)}</div>
                 </div>
-                <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">LOCAL DEMO</span>
+                <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">${currentUser.provider === 'firebase' ? 'FIREBASE AUTH' : 'LOCAL DEMO'}</span>
               </div>
-              <div class="text-[10px] text-slate-400 pt-2 border-t border-slate-800">Page memory only • cleared on reload • no auth service</div>
+              <div class="text-[10px] text-slate-400 pt-2 border-t border-slate-800">${currentUser.provider === 'firebase' ? (firebaseProfileLive ? 'Authenticated by Firebase • Firestore profile is live' : 'Authenticated by Firebase • profile sync status shown above') : 'Page memory only • cleared on reload • no auth service'}</div>
             `;
           }
           if (signOutBtn) signOutBtn.classList.remove('hidden');
         } else {
-          lbl.textContent = 'Demo Sign In';
+          lbl.textContent = firebaseConfigured ? 'Firebase Sign In' : 'Demo Sign In';
           ico.textContent = '🔐';
           if (card) {
             card.innerHTML = `<div class="text-slate-300">No local demo session. Accounts, uploads, and activity are not synced to a server.</div>`;
@@ -1456,11 +1592,29 @@
         b.addEventListener('click', () => switchAuthMode(b.getAttribute('data-auth-mode')));
       });
 
-      document.getElementById('authSignInForm').addEventListener('submit', (e) => {
+      document.getElementById('authSignInForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const idVal = document.getElementById('authSignInEmail').value.trim();
         const passVal = document.getElementById('authSignInPass').value;
         document.getElementById('authSignInPass').value = '';
+        if (firebaseConfigured) {
+          if (!firebaseReady || !firebaseService) {
+            showToast('Firebase is not ready. Check the configuration notice; local sign-in is disabled.');
+            return;
+          }
+          if (!idVal.includes('@')) {
+            showToast('Firebase sign-in requires the account email address.');
+            return;
+          }
+          try {
+            await firebaseService.signIn(idVal, passVal);
+            authModal.classList.add('hidden');
+            showToast('Signed in with Firebase Authentication.');
+          } catch (error) {
+            showToast('Firebase sign-in failed: ' + error.message);
+          }
+          return;
+        }
         const found = registeredUsers.find(u => (u.email.toLowerCase() === idVal.toLowerCase() || u.name.toLowerCase() === idVal.toLowerCase()) && u.pass === passVal);
         if (found) {
           currentUser = { name: found.name, email: found.email, role: found.role };
@@ -1475,6 +1629,10 @@
       });
 
       document.getElementById('authQuickDemoBtn').addEventListener('click', () => {
+        if (firebaseConfigured) {
+          showToast('Quick Demo is unavailable while Firebase Authentication is configured.');
+          return;
+        }
         currentUser = { name: 'Demo_Player', email: 'demo@example.invalid', role: 'Demo Session' };
         updateAuthUi();
         recordLocalDemoEvent('DEMO_AUTH_LOGIN', { user: currentUser.name });
@@ -1482,7 +1640,7 @@
         showToast('Started a local demo session; no identity was verified.');
       });
 
-      document.getElementById('authSignUpForm').addEventListener('submit', (e) => {
+      document.getElementById('authSignUpForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('authSignUpName').value.trim();
         const email = document.getElementById('authSignUpEmail').value.trim();
@@ -1490,6 +1648,20 @@
         const pass = document.getElementById('authSignUpPass').value;
         document.getElementById('authSignUpPass').value = '';
         if (!name || !email) return;
+        if (firebaseConfigured) {
+          if (!firebaseReady || !firebaseService) {
+            showToast('Firebase is not ready. Check the configuration notice; local sign-up is disabled.');
+            return;
+          }
+          try {
+            await firebaseService.signUp(email, pass, { displayName: name, role });
+            authModal.classList.add('hidden');
+            showToast('Firebase account created; profile sync is active.');
+          } catch (error) {
+            showToast('Firebase sign-up failed: ' + error.message);
+          }
+          return;
+        }
         if (registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase())) {
           showToast('A demo account with this email already exists in this page session.');
           return;
@@ -1504,7 +1676,21 @@
         showToast('Temporary demo account created in page memory; it will be cleared when this page reloads or closes.');
       });
 
-      document.getElementById('authSignOutBtn').addEventListener('click', () => {
+      document.getElementById('authSignOutBtn').addEventListener('click', async () => {
+        if (currentUser && currentUser.provider === 'firebase') {
+          if (!firebaseReady || !firebaseService) {
+            showToast('Firebase sign-out is unavailable while the provider is disconnected.');
+            return;
+          }
+          try {
+            await firebaseService.signOut();
+            switchAuthMode('signin');
+            showToast('Signed out of Firebase Authentication.');
+          } catch (error) {
+            showToast('Firebase sign-out failed: ' + error.message);
+          }
+          return;
+        }
         currentUser = null;
         updateAuthUi();
         switchAuthMode('signin');
@@ -2751,14 +2937,14 @@
           title: 'CHAVPK Esports: Interactive Browser Demo',
           html: `
             <p><strong>CHAVPK Esports</strong> is a browser prototype for PlayStation, PC, and Mobile esports fans. It includes sample tournament cards, a local quiz, a sample-data globe, and a gallery and meme studio.</p>
-            <p>Interactive AI-style, security, and cloud panels are local demonstrations. No hosted AI, live tournament service, security provider, or cloud server is connected.</p>
+            <p>Interactive AI-style and security panels are local demonstrations. Optional Firebase Authentication and Firestore profile sync work only after a project is configured; no hosted AI, live tournament service, or security provider is connected.</p>
             <p>Quiz scores and activity records are stored in this browser only. They are not shared across devices, and demo points do not represent prizes or merchandise.</p>
           `
         },
         blog2: {
           title: 'Local Data, Cloud Requirements, and Prototype Limits',
           html: `
-            <p>This repository contains a single-page browser prototype, not an application server. Activity and quiz scores are stored in this browser; demo account details exist only in page memory. Neither is a real-time database or cloud authentication.</p>
+            <p>This repository contains a single-page browser prototype, not a general-purpose application server. Activity and quiz scores are stored in this browser; local demo account details exist only in page memory. Optional Firebase Authentication and Firestore sync only the signed-in user's profile when configured.</p>
             <p>The currency screen can request fiat rates from a public API when asked. CHC and crypto ticker values are illustrative; conversion references are not transactions or cryptographic proofs.</p>
             <p>A production service would need a selected cloud provider, server-side authentication and authorization, restrictive data rules, secure file storage, and deployment configuration. Privileged credentials must not be placed in browser code.</p>
           `
@@ -2781,15 +2967,15 @@
           title: 'Frequently Asked Questions (FAQs)',
           html: `
             <p><strong>1. Where are Virtual Globe, Gallery &amp; Memes, Currency &amp; CHC, Blogs, Scholar Lab, About Founder, and Contact Us located?</strong><br/>Open the top-left three-lines (☰) menu or top navigation bar to access the sections and their local demo tools.</p>
-            <p><strong>2. Where do I find account and enterprise demos?</strong><br/>Click <strong>Demo Sign In</strong> to create a temporary page-session demo profile, or <strong>Get Started</strong> for a local ID-card preview. Neither verifies a real identity or connects to a server.</p>
+            <p><strong>2. Where do I find account and enterprise features?</strong><br/>${firebaseConfigured ? 'Use Firebase Sign In for real email/password authentication and a Firestore user profile when Firebase is configured.' : 'Click Demo Sign In to create a temporary page-session demo profile; it does not verify a real identity.'} <strong>Get Started</strong> opens a local ID-card preview; it does not connect to a server.</p>
             <p><strong>3. How do CHAVPK Quiz points work?</strong><br/>Select Mobile, PC, or PS in the quiz and answer questions to earn demo points. Scores are stored in this browser only; there are no prizes or shared leaderboard.</p>
           `
         },
         privacy: {
           title: 'Privacy & Demo Data Notice',
           html: `
-            <p>This prototype has no hosted database, authentication service, or encryption service. Quiz scores, interaction counts, and activity-log entries may be stored in this browser's localStorage; demo account details are held only in page memory and are cleared when the page reloads or closes.</p>
-            <p>Do not enter real passwords, Aadhaar/PAN details, bank information, or other sensitive data. Demo sign-in does not verify a real identity or connect to a real-time database.</p>
+            <p>${firebaseConfigured ? 'When configured, Firebase Authentication handles account passwords and Cloud Firestore stores the signed-in user profile. No other app data is synced.' : 'This prototype currently has no hosted database or authentication service configured.'} Quiz scores, interaction counts, and activity-log entries may be stored in this browser's localStorage; local demo account details are held only in page memory and are cleared when the page reloads or closes.</p>
+            <p>Do not enter Aadhaar/PAN details, bank information, or other sensitive data. ${firebaseConfigured ? 'Firebase sign-in is real authentication, but this prototype has not been assessed for compliance and does not provide application-server authorization.' : 'Demo sign-in does not verify a real identity or connect to a real-time database.'}</p>
             <p>The threat, anti-cheat, anti-theft, and URL-check screens are demonstrations only; they do not query security services or protect devices. The currency converter makes a request to a public exchange-rate API when synchronized.</p>
           `
         },

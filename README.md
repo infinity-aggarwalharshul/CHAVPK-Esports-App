@@ -4,7 +4,7 @@ CHAVPK Esports is currently a single-file browser prototype. The interface conta
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder over HTTP (for example, `python -m http.server 8000`) and visit `http://localhost:8000`. An internet connection is needed for the Tailwind CDN, Three.js, Google Fonts, and the optional exchange-rate request.
+Serve this folder over HTTP (for example, `python -m http.server 8000`) and visit `http://localhost:8000`. Opening `index.html` directly also runs the local prototype, but Firebase mode requires HTTP(S) so the browser can load JavaScript modules. An internet connection is needed for the Tailwind CDN, Three.js, Google Fonts, Firebase SDK (when configured), and the optional exchange-rate request.
 
 ## Feature inventory
 
@@ -17,31 +17,45 @@ Open `index.html` in a modern browser, or serve this folder over HTTP (for examp
 | Gallery and meme studio | Sample media and selected files can be previewed in the browser; local caption templates can be applied to memes and downloaded. Selected files are held for the current page session only, are not uploaded to storage, and are not durably saved by the app. |
 | AI and security screens | Responses, caption suggestions, and checks are local demonstrations. There is no hosted AI model, malware scan, dark-web lookup, Safe Browsing integration, or device protection. |
 | Currency converter | The “Sync Now” action fetches fiat exchange rates from `open.er-api.com`. CHC and crypto values are sample values; the animated rate changes are simulated, not market data. |
-| Account and enterprise screens | Sign-up/sign-in only simulate a temporary page-session account. Profiles and demo passwords stay in JavaScript memory and disappear on reload; there is no identity provider. ID-card, email/OTP, founder, payroll, payment, and SQL screens are not connected to services. |
+| Account and enterprise screens | With no Firebase config, sign-up/sign-in use a temporary in-memory demo account. With Firebase configured, Firebase Authentication handles email/password accounts and Cloud Firestore streams each signed-in user's `users/{uid}` profile in real time. Other enterprise screens remain demos. |
 | Cloud activity panel | The activity log is browser-local localStorage data, not a real-time database or blockchain. “Refresh” updates demo indicators; it does not contact a cloud server. |
 | Contact form | The form is a local preview only. It does not send or encrypt a message. Use the published contact details instead. |
 
 ## Data and privacy
 
-The page stores quiz scores, interaction counts, and activity-log entries in localStorage. Anyone with access to the browser profile can inspect or change that data. Demo sign-up details and passwords are held only in page memory for the current session; they are not saved to localStorage or sent to a service. On startup, the app removes the older `chvpk_auth_user` and `chvpk_auth_users` localStorage entries that could contain demo credentials. Do not enter real passwords, Aadhaar/PAN details, bank information, or other sensitive information. The page does not provide production authentication, encryption, consent management, or legal compliance guarantees.
+The page stores quiz scores, interaction counts, and activity-log entries in localStorage. Anyone with access to the browser profile can inspect or change that data. In local demo mode, account details and passwords are held only in page memory. On startup, the app removes the older `chvpk_auth_user` and `chvpk_auth_users` localStorage entries that could contain demo credentials. In Firebase mode, passwords are sent to Firebase Authentication and are not written to this app's localStorage or Firestore profile document. Do not enter real passwords while Firebase is unconfigured; do not enter identity or payment details in this prototype. The page does not provide compliance guarantees.
 
 The optional exchange-rate request sends a request to the public API when invoked. Other displayed cloud, security, payment, and performance claims are not measurements of deployed services.
 
 ## Real-time database and cloud status
 
-There is **no real-time database or authentication provider** configured in this repository. The source does not include Firebase, Supabase, Appwrite, PocketBase, or another database/auth SDK, server endpoint, WebSocket client, or realtime subscription. The only persisted app state is browser `localStorage`; it is not a shared database and does not authenticate users. Authentication UI is a temporary in-page demo. The optional exchange-rate fetch contacts a public API, but it is not a database or authentication service.
+There is **no Firebase project configured yet**, so the checked-in app currently runs its local authentication demo. Firebase integration scaffolding is included:
 
-A genuine multi-user real-time service cannot be enabled by editing this static page alone: it needs a selected provider, a provisioned project, authentication, restrictive database/storage rules, and deployment configuration. Do not place service-account credentials or privileged API secrets in browser code.
+- Firebase Authentication handles email/password sign-up, sign-in, and sign-out when configured.
+- Cloud Firestore stores only the signed-in user's profile at `users/{uid}`. An `onSnapshot` listener updates the UI when that profile changes.
+- `firestore.rules` restricts profile access to its owner and denies access to all other documents.
+- Quiz scores, activity records, tournament registrations, and media are **not** synced to Firebase; they remain sample/local behavior.
 
-Before connecting a backend, define:
+The optional exchange-rate fetch contacts a public API, but it is not a database or authentication service.
+
+## Enable Firebase Authentication and Firestore
+
+1. Create a Firebase project and register a Web app in the Firebase console.
+2. Enable **Authentication → Email/Password** and create a Cloud Firestore database.
+3. Copy the Web app's `apiKey`, `authDomain`, `projectId`, and `appId` into `firebase-config.js`. These are public client identifiers, not service-account credentials; restrict the API key to the intended APIs/referrers and never put an Admin SDK key in the browser.
+4. From the project folder, deploy the included owner-only rules with `firebase deploy --only firestore:rules --project YOUR_FIREBASE_PROJECT_ID` using the Firebase CLI. Review `firestore.rules` before deployment; do not replace them with public read/write rules.
+5. Add the deployed site's domain under Firebase Authentication's authorized domains and serve the app over HTTP(S).
+6. Open the account dialog, create an account using a test email, then sign in. Confirm the cloud status shows **Firebase Profile Live**. To verify the real-time listener, update that user's `users/{uid}` profile in the Firebase console and confirm the signed-in UI reflects the change.
+
+Until a real project is configured and these steps succeed, no Firebase authentication or database connection is active. The app must show **Local Demo • Cloud Not Configured**. Firebase Web SDK modules are loaded from Google's CDN only when all required config values are present.
+
+Before syncing additional records, define:
 
 1. The provider and hosting environment.
 2. Which records need cross-user real-time updates and who may read/write each record.
 3. Authentication and authorization, including protection against client-side role changes.
 4. Data retention/deletion, consent, and treatment of personal or financial information.
 5. Storage limits, upload validation, rate limits, monitoring, and recovery procedures.
-
-Until that work is completed and deployed, the UI intentionally reports **Cloud Not Configured** and local-only status.
 
 ## Repository guidance
 
@@ -55,6 +69,6 @@ There is no package manifest or test runner in this repository. For a basic regr
 
 1. Open the page in a current desktop and mobile-sized browser viewport.
 2. Confirm navigation, drawer tabs, quiz reset/answers, tournament filters, globe filters, gallery filters, meme preview/download, and currency conversion.
-3. Confirm account sign-in rejects unknown credentials and that the Quick Demo action identifies itself as a local demo.
+3. Without Firebase config, confirm sign-in uses a temporary demo profile and Quick Demo identifies itself as local. With a test Firebase project configured, verify sign-up, sign-in, sign-out, and profile updates between two clients.
 4. Confirm enterprise, security, payment, SQL, and contact demonstrations do not report real verification, scanning, transfer, query execution, or delivery.
 5. Inspect the browser console for runtime errors and verify that no demo action claims a cloud connection.
